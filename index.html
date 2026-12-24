@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>期末复习计划 · 2026–2027</title>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><title>期末复习计划 · 2026–2027</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f5f8f5;color:#223e39;font:15px/1.7 "Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}main,header>div{width:min(1160px,92%);margin:auto}header{background:#fff;border-bottom:1px solid #dfe8e3}header>div,.flex,nav,.brand,.ctrl,.metrics{display:flex;align-items:center;gap:12px}.flex,header>div{justify-content:space-between}.brand{font-weight:bold;font-size:18px;letter-spacing:2px;color:#125e51}button{cursor:pointer;font:inherit;color:inherit;border:none;background:none;padding:0}button:hover{background:#edf6f0;color:#116657}button:disabled{opacity:.3;cursor:default}nav button{padding:20px 12px;border-bottom:3px solid transparent;color:#596e69}nav .on{border-color:#1f7966;color:#116456;font-weight:bold}small,.muted,footer{color:#607670;font-size:13px}.hero{position:relative;background:linear-gradient(107deg,#e3f2eb,#f0f6ea);padding:32px 40px;border-radius:18px;overflow:hidden;margin:28px 0 24px}.hero svg{position:absolute;bottom:0;right:0;width:51%;max-height:100%;pointer-events:none}.hero>div{position:relative}h1,h2,h3{font-family:Georgia,"Songti SC",SimSun,serif;line-height:1.3;margin:0;color:#143f37}h1{font-size:42px;letter-spacing:4px;margin:9px 0 19px}h2{font-size:24px}h3{font-size:19px}.ey{font:600 12px Georgia,serif;letter-spacing:2px;color:#317567}.metrics{gap:0;font-size:13px}.metrics span{padding:0 20px;border-left:1px solid #bbd8cc}.metrics span:first-child{padding-left:0;border:none}.metrics b{font: bold 24px Georgia;margin-right:5px}.layout{display:grid;grid-template-columns:326px minmax(0,1fr);gap:22px;align-items:start}.panel{background:white;border:1px solid #dfe8e3;border-radius:16px;padding:26px;box-shadow:0 5px 16px #174e3c04}.cal{padding:22px}.week,.dates{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;gap:3px}.week{margin:18px 0 8px;font-size:12px;color:#647d76}.dates button{border-radius:9px;position:relative;height:39px;font-weight:500}.dates button:first-child{grid-column:4}.dates .exam:after,.dot{content:'';background:#cd8337;border-radius:50%;width:5px;height:5px;display:inline-block}.dates .exam:after{position:absolute;bottom:3px;left:calc(50% - 2px)}.dates .free{background:#e9f3e0;color:#426733}.dates .pick{background:#146c5b;color:white}.legend{display:flex;gap:16px;margin:15px 0;font-size:12px;color:#5a706b;align-items:center}.dot{margin:0 5px 2px 0}.line{height:1px;background:#e2eae6;margin:20px 0}.ctrl{gap:6px}.ctrl button,.link{border:1px solid #dce6e1;border-radius:8px;padding:4px 11px;font-size:14px;min-height:34px}.link{color:#176956}.note{padding:10px 14px;background:#f1f7f4;border-radius:8px;margin:16px 0;color:#3c675d;font-size:14px}.stage{font-size:14px;color:#526b64;margin:8px 0 0}.agenda .row{display:grid;grid-template-columns:119px 91px 1fr 111px;gap:12px;padding:18px 0;border-bottom:1px solid #e9efeb;align-items:start}.agenda .row:last-child{border:none}.agenda .labels{font-size:13px;color:#6c817a;padding:8px 0}.tag{justify-self:start;border-radius:6px;padding:1px 9px;font-size:13px;color:var(--c);background:color-mix(in srgb,var(--c) 9%,white);font-weight:600}.pause{font-size:13px;color:#52756d}.pause small{display:block}.time{font-weight:600;font-size:14px}.card{padding:19px 0;border-bottom:1px solid #e1ebe5}.card:last-child{border:none}.card p{margin:8px 0;color:#506962}.card .link{margin:5px 6px 0 0}.bar{height:6px;background:#eef4ef;border-radius:4px;margin:12px 0}.bar i{height:100%;display:block;border-radius:4px}footer{text-align:center;padding:28px 0}summary{cursor:pointer;font-weight:bold}details{margin-top:16px}p{margin:8px 0}button:focus-visible{outline:2px solid #ce823d}
 @media(max-width:1020px){.layout{grid-template-columns:285px minmax(0,1fr);gap:12px}.panel{padding:16px}.agenda .row{grid-template-columns:102px 80px 1fr;gap:6px}.pause{grid-column:3}.pause small{display:inline}.pause:before{content:'休息 '}.labels span:last-child,header small{display:none}.hero svg{width:43%}}
@@ -36,13 +36,14 @@ function ids(s){return [...s.matchAll(/#day-(\d+)/g)].map(m=>Number(m[1])-1)}
 function link(i,label){return '<button class="link" onclick="jump('+i+')">'+(label||days[i].date)+'</button>'}
 function jump(i){index=i;show(0);document.querySelector('.daily').scrollIntoView({block:'nearest'})}
 function color(c){return colors[sub.findIndex(x=>x[0]===c||x[0]==='大学'+c||c==='工图'&&x[0]==='工程制图')]||'#5a6764'}
+const share=location.hash.startsWith('#sync=')?location.hash.slice(6):null
 const completed=new Set()
 let storageOK=true
 function taskKey(day,time){return 'review.2026-12.'+day.date.split(' ')[0]+'.'+time}
 try{
  for(const day of days) for(const [time] of day.rows){
   const key=taskKey(day,time)
-  if(localStorage.getItem(key)==='1')completed.add(key)
+  if(share===null&&localStorage.getItem(key)==='1')completed.add(key)
  }
 }catch{storageOK=false}
 function progress(){
@@ -63,7 +64,7 @@ function mark(box){
  if(box.checked)completed.add(key)
  else completed.delete(key)
  if(typeof saveTask==='function'&&current)saveTask(key,box.checked)
- else try{
+ else if(share===null)try{
   if(box.checked)localStorage.setItem(key,'1')
   else localStorage.removeItem(key)
  }catch{storageOK=false}
@@ -89,7 +90,7 @@ show(0)
 </script>
 <script src="./supabase-2.121.0.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
 <script>
-const client=window.supabase?.createClient('https://dzypdpluaaxpyzawunfi.supabase.co','sb_publishable_LPr-iJSKCw6Cw86HZbZ6RQ_qPVvz7cy',{auth:{storageKey:'last27.auth',detectSessionInUrl:true}})
+const client=window.supabase?.createClient('https://dzypdpluaaxpyzawunfi.supabase.co','sb_publishable_LPr-iJSKCw6Cw86HZbZ6RQ_qPVvz7cy',{auth:share===null?{storageKey:'last27.auth',detectSessionInUrl:true}:{storageKey:'last27.link',detectSessionInUrl:false,persistSession:false,autoRefreshToken:false}})
 const statusLine=document.querySelector('#syncStatus'),panel=document.querySelector('#cloud'),form=document.querySelector('#signin')
 const tasks=new Set(days.flatMap(d=>d.rows.map(([t])=>taskKey(d,t))))
 let current=null
@@ -106,6 +107,7 @@ function cache(session){
 function saveTask(key,done){
  const prev=current.items[key]?.stamp||0
  current.items[key]={task:key,done,stamp:Math.max(Date.now(),prev+1)}
+ current.dirty=true
  cache(current)
  sync(current)
 }
@@ -116,9 +118,12 @@ async function sync(s){
  s.busy=true
  statusLine.textContent='同步中…'
  try{
-  const {data,error}=await client.rpc('last27_sync',{account:s.id,changes:Object.values(s.items)})
+  const changes=s.shared&&!s.dirty?[]:Object.values(s.items)
+  const notify=s.dirty
+  s.dirty=false
+  const {data,error}=s.shared?await client.rpc('last27_link',{cap:share,changes}):await client.rpc('last27_sync',{account:s.id,changes:Object.values(s.items)})
   if(s!==current)return
-  if(error)throw error
+  if(error){s.dirty=notify||s.dirty;throw error}
   for(const row of data){
    if(!tasks.has(row.task)||s.items[row.task]?.stamp>row.stamp)continue
    s.items[row.task]=row
@@ -127,8 +132,12 @@ async function sync(s){
   }
   cache(s)
   redraw()
+  if(s.shared&&notify&&!s.live)s.dirty=true
+  if(s.shared&&notify&&s.live)s.channel.send({type:'broadcast',event:'refresh',payload:{}})
   statusLine.textContent=s.live?'已同步 · 实时连接':'已同步 · 正在连接实时更新'
- }catch{
+ }catch(error){
+  s.dirty=true
+  if(s.shared&&error.code==='42501'){statusLine.textContent='链接无效，请检查完整网址';return}
   if(current===s)statusLine.textContent='同步暂未完成，将自动重试'
  }finally{
   s.busy=false
@@ -170,13 +179,45 @@ function connect(user){
  })
  sync(s)
 }
-if(client)client.auth.onAuthStateChange((event,session)=>{
+async function openShared(){
+ form.remove()
+ panel.querySelector('summary').firstChild.textContent='专属进度 '
+ panel.insertAdjacentHTML('beforeend','<p>无需登录。手机和电脑请收藏同一条完整链接，持有链接的人可以查看和修改进度。首次打开时合并本机已有勾选，之后按修改时间同步。</p>')
+ statusLine.textContent='正在连接…'
+ if(!/^[a-f0-9]{64}$/.test(share)||!client){
+  statusLine.textContent=client?'链接不完整':'连接失败，请联网刷新'
+  return
+ }
+ const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('notify:'+share))
+ const id=Array.from(new Uint8Array(hash),n=>n.toString(16).padStart(2,'0')).join('')
+ const key='last27.shared.'+id
+ let items={},first=false
+ try{
+  const cached=localStorage.getItem(key)
+  first=cached===null
+  if(cached)items=JSON.parse(cached)
+  if(first)for(const task of tasks)if(localStorage.getItem(task)==='1')items[task]={task,done:true,stamp:0}
+ }catch{storageOK=false}
+ completed.clear()
+ for(const task of tasks)if(items[task]?.done)completed.add(task)
+ const s=current={key,items,live:false,shared:true,dirty:Object.keys(items).length>0}
+ redraw()
+ s.channel=client.channel('last27-link-'+id).on('broadcast',{event:'refresh'},()=>sync(s)).subscribe(state=>{
+  s.live=state==='SUBSCRIBED'
+  if(s.live)sync(s)
+  else statusLine.textContent='实时连接中断，等待重连'
+ })
+ sync(s)
+}
+window.addEventListener('hashchange',()=>{if(share!==null||location.hash.startsWith('#sync='))location.reload()})
+if(share!==null)openShared()
+else if(client)client.auth.onAuthStateChange((event,session)=>{
  setTimeout(()=>connect(session?.user),0)
 })
 window.addEventListener('online',()=>sync(current))
 window.addEventListener('offline',()=>sync(current))
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync(current)})
-setInterval(()=>{if(current&&!document.hidden&&navigator.onLine)sync(current)},60000)
+setInterval(()=>{if(current&&!document.hidden&&navigator.onLine)sync(current)},share===null?60000:15000)
 if(!client)statusLine.textContent='仅本机 · 连接失败，请联网刷新'
 form.onsubmit=async e=>{
  e.preventDefault()
